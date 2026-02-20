@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useAdminAuth } from './hooks/useAdminAuth';
 import { ProductGrid } from './components/ProductGrid';
 import { AdminSection } from './components/AdminSection';
+import { AdminTokenModal } from './components/AdminTokenModal';
 import { Toaster } from './components/ui/sonner';
 import { ThemeProvider } from 'next-themes';
 import { ShieldCheck, Store } from 'lucide-react';
@@ -9,6 +10,7 @@ import { ShieldCheck, Store } from 'lucide-react';
 function App() {
   const { isAdmin } = useAdminAuth();
   const [showAdmin, setShowAdmin] = useState(false);
+  const [showTokenModal, setShowTokenModal] = useState(false);
 
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
@@ -21,15 +23,25 @@ function App() {
                 <Store className="h-8 w-8 text-primary" />
                 <h1 className="text-2xl font-bold text-foreground">Bhadani Store</h1>
               </div>
-              {isAdmin && (
-                <button
-                  onClick={() => setShowAdmin(!showAdmin)}
-                  className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
-                >
-                  <ShieldCheck className="h-5 w-5" />
-                  {showAdmin ? 'View Store' : 'Admin Panel'}
-                </button>
-              )}
+              <div className="flex items-center gap-3">
+                {isAdmin ? (
+                  <button
+                    onClick={() => setShowAdmin(!showAdmin)}
+                    className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
+                  >
+                    <ShieldCheck className="h-5 w-5" />
+                    {showAdmin ? 'View Store' : 'Admin Panel'}
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => setShowTokenModal(true)}
+                    className="flex items-center gap-2 px-4 py-2 bg-secondary text-secondary-foreground rounded-lg hover:bg-secondary/80 transition-colors"
+                  >
+                    <ShieldCheck className="h-5 w-5" />
+                    Admin
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </header>
@@ -70,6 +82,10 @@ function App() {
           </div>
         </footer>
 
+        <AdminTokenModal 
+          open={showTokenModal} 
+          onOpenChange={setShowTokenModal}
+        />
         <Toaster />
       </div>
     </ThemeProvider>

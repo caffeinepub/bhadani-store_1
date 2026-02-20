@@ -1,109 +1,75 @@
 {
   "kind": "build_request",
-  "title": "Add admin interface for product management",
+  "title": "Add visible admin button for accessing admin panel",
   "projectName": "Bhadani Store",
-  "priority": "high",
+  "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-1",
-      "text": "Create an admin section that detects the caffeineAdminToken URL parameter and displays admin controls when present",
+      "id": "REQ-6",
+      "text": "Add a visible admin button in the header that allows users to access the admin panel without requiring the caffeineAdminToken URL parameter",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-3"
+          "msg-final"
         ],
         "quotes": [
-          "No I can't see any admin button or section"
+          "Send me full website with admin button"
         ]
       },
       "acceptanceCriteria": [
-        "Admin interface is visible when URL contains #caffeineAdminToken parameter",
-        "Admin interface is hidden for regular users without the token",
-        "Token validation prevents unauthorized access"
+        "A clearly visible admin button appears in the header for all users",
+        "Clicking the admin button opens a modal or input field where users can enter their admin token",
+        "After successful token entry, the admin panel becomes accessible",
+        "The admin token is validated before granting access to admin controls",
+        "Invalid token attempts show an appropriate error message"
       ]
     },
     {
-      "id": "REQ-2",
-      "text": "Implement product creation form in admin section with fields for product name, description, price, and image upload",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "I don't know how to add products in it"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Form includes fields for name, description, price, and image",
-        "Image upload supports common formats (jpg, png, webp)",
-        "Form validates required fields before submission",
-        "Successfully created products appear in the product list"
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "text": "Add backend methods to create, update, and delete products with proper data persistence",
-      "target": "backend",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "I don't know how to add products in it"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Products persist across canister upgrades",
-        "Each product has unique identifier",
-        "CRUD operations are secured and functional"
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "text": "Create admin dashboard showing list of existing products with edit and delete actions",
+      "id": "REQ-7",
+      "text": "Implement admin token input dialog that validates the token and stores it in sessionStorage upon successful authentication",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-2"
+          "msg-final"
         ]
       },
       "acceptanceCriteria": [
-        "Dashboard displays all products in a table or grid",
-        "Each product shows name, price, and thumbnail",
-        "Edit and delete buttons are functional for each product",
-        "List updates immediately after adding, editing, or deleting products"
+        "Modal dialog appears when admin button is clicked",
+        "Input field accepts the admin token string",
+        "Token is validated against the expected admin token",
+        "Upon successful validation, token is stored in sessionStorage",
+        "User gains immediate access to admin panel after validation",
+        "Modal can be dismissed without entering a token"
       ]
     },
     {
-      "id": "REQ-5",
-      "text": "Display products on the homepage for regular visitors to browse and view",
+      "id": "REQ-8",
+      "text": "Update the useAdminAuth hook to support both URL parameter detection and manual token entry through the admin button",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-3"
-        ],
-        "quotes": [
-          "Homepage is currently showing normal things"
+          "msg-final"
         ]
       },
       "acceptanceCriteria": [
-        "Products display in an attractive grid or list layout",
-        "Each product shows image, name, and price",
-        "Homepage updates when new products are added via admin"
+        "Hook checks both URL hash parameter and sessionStorage for admin token",
+        "Provides a setAdminToken function for manual token entry",
+        "Maintains backward compatibility with URL-based authentication",
+        "Token persistence works correctly across page refreshes"
       ]
     }
   ],
   "constraints": [
-    "Admin access must be secured via the caffeineAdminToken URL parameter",
-    "Product images must be stored as frontend static assets or encoded for backend storage"
+    "Do not modify the existing URL-based admin authentication; the new button should work alongside it",
+    "Preserve all existing admin panel functionality and components",
+    "Do not change backend implementation or data models",
+    "Maintain the current admin token validation logic"
   ],
   "nonGoals": [
-    "Shopping cart functionality",
-    "Payment processing",
-    "User accounts for customers",
-    "Order management system",
-    "Product categories or filtering"
+    "Changing the admin token generation or storage mechanism",
+    "Adding user roles or multi-admin support",
+    "Implementing password-based authentication",
+    "Creating a separate admin login page"
   ],
   "imageRequirements": {
     "required": [],

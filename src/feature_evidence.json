@@ -2,8 +2,47 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-create-an-admin-section-that-detects-the-caffeineadmintoken-url-parameter-and-displays-admin-controls-when-present",
-      "featureTitle": "Create an admin section that detects the caffeineAdminToken URL parameter and displays admin controls when present",
+      "featureId": "feature-add-a-visible-admin-button-in-the-header-that-allows-users-to-access-the-admin-panel-without-requiring-the-caffeineadmintoken-url-parameter",
+      "featureTitle": "Add a visible admin button in the header that allows users to access the admin panel without requiring the caffeineAdminToken URL parameter",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AdminTokenModal.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-admin-token-input-dialog-that-validates-the-token-and-stores-it-in-sessionstorage-upon-successful-authentication",
+      "featureTitle": "Implement admin token input dialog that validates the token and stores it in sessionStorage upon successful authentication",
+      "files": [
+        "frontend/src/components/AdminTokenModal.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-useadminauth-hook-to-support-both-url-parameter-detection-and-manual-token-entry-through-the-admin-button",
+      "featureTitle": "Update the useAdminAuth hook to support both URL parameter detection and manual token entry through the admin button",
       "files": [
         "frontend/src/hooks/useAdminAuth.ts"
       ],
@@ -16,67 +55,7 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-1"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-product-creation-form-in-admin-section-with-fields-for-product-name-description-price-and-image-upload",
-      "featureTitle": "Implement product creation form in admin section with fields for product name, description, price, and image upload",
-      "files": [
-        "frontend/src/components/AdminSection.tsx",
-        "frontend/src/components/ProductForm.tsx"
-      ],
-      "components": [
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-2"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-create-admin-dashboard-showing-list-of-existing-products-with-edit-and-delete-actions",
-      "featureTitle": "Create admin dashboard showing list of existing products with edit and delete actions",
-      "files": [
-        "frontend/src/components/AdminDashboard.tsx",
-        "frontend/src/components/ProductEditModal.tsx"
-      ],
-      "components": [
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-4"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-display-products-on-the-homepage-for-regular-visitors-to-browse-and-view",
-      "featureTitle": "Display products on the homepage for regular visitors to browse and view",
-      "files": [
-        "frontend/src/App.tsx",
-        "frontend/src/components/ProductGrid.tsx"
-      ],
-      "components": [
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-5"
+        "REQ-8"
       ],
       "confidence": "high"
     }

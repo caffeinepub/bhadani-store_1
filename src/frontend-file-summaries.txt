@@ -1,11 +1,12 @@
 {
-  "frontend/src/App.tsx": "Main application component with header, footer, and conditional rendering of admin panel or product grid based on admin authentication status.",
-  "frontend/src/hooks/useAdminAuth.ts": "Custom hook that detects and validates the caffeineAdminToken from URL hash parameter and manages admin authentication state.",
+  "frontend/src/App.tsx": "Main application component with header containing admin button (visible to all users), footer, and conditional rendering of admin panel or product grid based on authentication status and view toggle.",
+  "frontend/src/hooks/useAdminAuth.ts": "Custom hook managing admin authentication state with support for both URL hash parameter detection and manual token entry via setAdminToken function, with sessionStorage persistence across page refreshes.",
   "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including listing, creating, updating, and deleting products with automatic cache invalidation.",
   "frontend/src/components/AdminSection.tsx": "Admin panel container with tabs for viewing products dashboard and adding new products.",
   "frontend/src/components/ProductForm.tsx": "Form component for creating new products with fields for name, description, price, and image upload with progress tracking.",
   "frontend/src/components/AdminDashboard.tsx": "Admin dashboard displaying all products in a table with edit and delete actions, including confirmation dialogs.",
   "frontend/src/components/ProductEditModal.tsx": "Modal dialog for editing existing products with pre-populated form fields and image update functionality.",
   "frontend/src/components/ProductGrid.tsx": "Responsive grid layout displaying products for regular store visitors with images, names, descriptions, and prices.",
-  "frontend/src/index.css": "Global CSS file with Tailwind directives and OKLCH color system variables for light and dark modes with neutral grayscale palette."
+  "frontend/src/index.css": "Global CSS file with Tailwind directives and OKLCH color system variables for light and dark modes with neutral grayscale palette.",
+  "frontend/src/components/AdminTokenModal.tsx": "Modal dialog component that allows users to enter their admin token with validation, error handling, and success feedback before granting access to the admin panel."
 }

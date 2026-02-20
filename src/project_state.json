@@ -1,14 +1,13 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 3,
+  "projectStateVersion": 5,
   "summary": "E-commerce website needs admin interface to add/manage products",
   "architectural_notes": [
     "Website is an e-commerce store with admin token authentication",
-    "Admin token passed via URL hash parameter (#caffeineAdminToken)"
+    "Admin token passed via URL hash parameter (#caffeineAdminToken)",
+    "User requests a visible admin button instead of relying solely on URL hash parameter"
   ],
-  "known_issues": [
-    "Admin interface not visible or accessible despite admin token in URL"
-  ],
+  "known_issues": [],
   "isFixRequest": false,
   "existing_features": [
     {
@@ -42,6 +41,30 @@
         "REQ-5"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-add-a-visible-admin-button-in-the-header-that-allows-users-to-access-the-admin-panel-without-requiring-the-caffeineadmintoken-url-parameter",
+      "title": "Add a visible admin button in the header that allows users to access the admin panel without requiring the caffeineAdminToken URL parameter",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-admin-token-input-dialog-that-validates-the-token-and-stores-it-in-sessionstorage-upon-successful-authentication",
+      "title": "Implement admin token input dialog that validates the token and stores it in sessionStorage upon successful authentication",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-useadminauth-hook-to-support-both-url-parameter-detection-and-manual-token-entry-through-the-admin-button",
+      "title": "Update the useAdminAuth hook to support both URL parameter detection and manual token entry through the admin button",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -57,6 +80,12 @@
       "reqIds": [
         "REQ-3"
       ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add visible admin button to access admin panel instead of URL parameter detection",
+      "reqIds": [],
       "status": "pending"
     }
   ],

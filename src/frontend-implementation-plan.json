@@ -1,0 +1,93 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add admin interface for product management",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create an admin section that detects the caffeineAdminToken URL parameter and displays admin controls when present",
+      "acceptanceCriteria": [
+        "Admin interface is visible when URL contains #caffeineAdminToken parameter",
+        "Admin interface is hidden for regular users without the token",
+        "Token validation prevents unauthorized access"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAdminAuth.ts",
+          "operation": "create",
+          "description": "Create hook to detect and validate caffeineAdminToken from URL hash parameter. Returns boolean indicating admin status and function to check token presence."
+        },
+        {
+          "path": "frontend/src/components/AdminGuard.tsx",
+          "operation": "create",
+          "description": "Create wrapper component that uses useAdminAuth hook to conditionally render admin content. Shows admin UI when token is present, hides it otherwise."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement product creation form in admin section with fields for product name, description, price, and image upload",
+      "acceptanceCriteria": [
+        "Form includes fields for name, description, price, and image",
+        "Image upload supports common formats (jpg, png, webp)",
+        "Form validates required fields before submission",
+        "Successfully created products appear in the product list"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProductForm.tsx",
+          "operation": "create",
+          "description": "Create product form component with fields for name, description, price, and image upload. Use the blob-storage component to support image uploads via ExternalBlob.fromBytes() and track upload progress with withUploadProgress(). Verify the component's usage instructions before implementing. Call backend createProduct method with form data including ExternalBlob for images. Include form validation for required fields and supported image formats (jpg, png, webp)."
+        },
+        {
+          "path": "frontend/src/components/AdminSection.tsx",
+          "operation": "create",
+          "description": "Create admin section component that wraps ProductForm and AdminDashboard. This component is rendered within AdminGuard to ensure token protection."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create admin dashboard showing list of existing products with edit and delete actions",
+      "acceptanceCriteria": [
+        "Dashboard displays all products in a table or grid",
+        "Each product shows name, price, and thumbnail",
+        "Edit and delete buttons are functional for each product",
+        "List updates immediately after adding, editing, or deleting products"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AdminDashboard.tsx",
+          "operation": "create",
+          "description": "Create admin dashboard component that fetches and displays products using backend listProducts method. Use the blob-storage component's ExternalBlob.getDirectURL() method to display product image thumbnails. Verify the component's usage instructions before implementing. Include edit and delete buttons for each product that call backend updateProduct and deleteProduct methods. Refresh product list after any CRUD operation."
+        },
+        {
+          "path": "frontend/src/components/ProductEditModal.tsx",
+          "operation": "create",
+          "description": "Create modal component for editing existing products. Similar to ProductForm but pre-populates fields with existing product data. Use the blob-storage component to handle image updates via ExternalBlob. Verify the component's usage instructions before implementing. Calls backend updateProduct method on submit."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Display products on the homepage for regular visitors to browse and view",
+      "acceptanceCriteria": [
+        "Products display in an attractive grid or list layout",
+        "Each product shows image, name, and price",
+        "Homepage updates when new products are added via admin"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProductGrid.tsx",
+          "operation": "create",
+          "description": "Create product grid component that fetches products using backend listProducts method and displays them in a responsive grid layout. Use the blob-storage component's ExternalBlob.getDirectURL() method to display product images with streaming and caching support. Verify the component's usage instructions before implementing. Show product name, price, and image for each item. Format price as currency."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ProductGrid component into the main app view for regular visitors. Wire AdminSection component wrapped in AdminGuard for admin users. Ensure both components are properly integrated into the application routing or layout."
+        }
+      ]
+    }
+  ]
+}

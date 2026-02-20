@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "E-commerce website needs admin interface to add/manage products",
+  "architectural_notes": [
+    "Website is an e-commerce store with admin token authentication",
+    "Admin token passed via URL hash parameter (#caffeineAdminToken)"
+  ],
+  "known_issues": [
+    "Admin interface not visible or accessible despite admin token in URL"
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-an-admin-section-that-detects-the-caffeineadmintoken-url-parameter-and-displays-admin-controls-when-present",
+      "title": "Create an admin section that detects the caffeineAdminToken URL parameter and displays admin controls when present",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-product-creation-form-in-admin-section-with-fields-for-product-name-description-price-and-image-upload",
+      "title": "Implement product creation form in admin section with fields for product name, description, price, and image upload",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-admin-dashboard-showing-list-of-existing-products-with-edit-and-delete-actions",
+      "title": "Create admin dashboard showing list of existing products with edit and delete actions",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-products-on-the-homepage-for-regular-visitors-to-browse-and-view",
+      "title": "Display products on the homepage for regular visitors to browse and view",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Add admin interface for product management",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add backend methods to create, update, and delete products with proper data persistence",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Bhadani Store",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
